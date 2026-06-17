@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bombay Irani Cafe - Authentic Irani flavours in Thane. Experience traditional Irani chai, bun maska, keema pav, and signature biryani in a warm, family-friendly rooftop setting.">
+    <meta name="keywords" content="Bombay Irani Cafe, Irani chai, bun maska, keema pav, biryani, Thane, rooftop dining, Irani cafe Thane, Manpada, Hill Garden">
+    <meta name="author" content="Bombay Irani Cafe">
+    <meta property="og:title" content="Bombay Irani Cafe | Authentic Irani Flavours in Thane">
+    <meta property="og:description" content="Experience traditional Irani chai, handcrafted delicacies, and unforgettable dining in the heart of Thane.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#3E2723">
+    <title>Bombay Irani Cafe | Authentic Irani Flavours, Timeless Memories — Thane</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --cream: #FFF8F0;
+            --cream-dark: #F5E6D3;
+            --cream-light: #FAF3E8;
+            --brown: #3E2723;
+            --brown-dark: #2C1810;
+            --brown-light: #5D4037;
+            --brown-medium: #4E342E;
+            --gold: #C9A96E;
+            --gold-light: #D4AF37;
+            --gold-dark: #B8860B;
+            --gold-pale: #E8D5B7;
+            --green: #1B5E20;
+            --green-dark: #143D15;
+            --green-light: #2E7D32;
+            --white: #FFFFFF;
+            --off-white: #FAF5EF;
+            --gray-light: #F8F4EF;
+            --shadow-sm: 0 2px 8px rgba(44, 24, 16, 0.06);
+            --shadow-md: 0 4px 20px rgba(44, 24, 16, 0.10);
+            --shadow-lg: 0 12px 40px rgba(44, 24, 16, 0.14);
+            --shadow-xl: 0 20px 60px rgba(44, 24, 16, 0.18);
+            --shadow-gold: 0 8px 30px rgba(201, 169, 110, 0.25);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            --font-heading: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --navbar-height: 80px;
+            --max-width: 1280px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            scroll-padding-top: var(--navbar-height);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--cream);
+            color: var(--brown);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            letter-spacing: -0.01em;
+        }
+
+        /* ========== LOADING SCREEN ========== */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            pointer-events: all;
+        }
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loading-content {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .loading-logo {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 700;
+            color: var(--brown-dark);
+            letter-spacing: 0.03em;
+        }
+        .loading-logo span {
+            color: var(--gold-dark);
+        }
+        .loading-line {
+            width: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold-dark), var(--gold), transparent);
+            border-radius: 2px;
+            animation: loadingLineExpand 1.6s ease-in-out forwards;
+        }
+        @keyframes loadingLineExpand {
+            0% {
+                width: 0;
+                opacity: 0;
+            }
+            30% {
+                opacity: 1;
+            }
+            100% {
+                width: 180px;
+                opacity: 1;
+            }
+        }
+        .loading-cup {
+            font-size: 2.2rem;
+            animation: loadingFloat 2s ease-in-out infinite;
+            opacity: 0.8;
+        }
+        @keyframes loadingFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 40px;
+            height: var(--navbar-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition-smooth);
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 248, 240, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: var(--shadow-md);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: color var(--transition-smooth);
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+            white-space: nowrap;
+        }
+        .navbar.scrolled .nav-logo {
+            color: var(--brown-dark);
+            text-shadow: none;
+        }
+        .nav-logo span {
+            color: var(--gold-light);
+            transition: color var(--transition-smooth);
+        }
+        .navbar.scrolled .nav-logo span {
+            color: var(--gold-dark);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            transition: color var(--transition-fast);
+            position: relative;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        }
+        .navbar.scrolled .nav-links a {
+            color: var(--brown);
+            text-shadow: none;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: width var(--transition-fast);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+        .navbar.scrolled .nav-links a:hover {
+            color: var(--gold-dark);
+        }
+        .nav-cta {
+            background: var(--gold);
+            color: var(--brown-dark) !important;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600 !important;
+            text-shadow: none !important;
+            transition: all var(--transition-bounce) !important;
+            box-shadow: 0 4px 16px rgba(201, 169, 110, 0.35);
+            letter-spacing: 0.03em !important;
+        }
+        .nav-cta:hover {
+            background: var(--gold-dark) !important;
+            color: var(--white) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-gold) !important;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 1100;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all var(--transition-fast);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        .navbar.scrolled .hamburger span {
+            background: var(--brown-dark);
+            box-shadow: none;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 650px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edf8c6a0e?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            background-attachment: fixed;
+            background-color: #2C1810; /* fallback if image fails */
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(20, 10, 5, 0.65) 0%,
+                    rgba(30, 15, 8, 0.55) 30%,
+                    rgba(40, 20, 10, 0.6) 60%,
+                    rgba(20, 10, 5, 0.75) 100%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 850px;
+            padding: 0 30px;
+            animation: heroFadeIn 1.2s ease-out;
+        }
+        @keyframes heroFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 248, 240, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(201, 169, 110, 0.4);
+            color: var(--gold-light);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.15;
+            letter-spacing: 0.02em;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold-light);
+            display: block;
+            font-weight: 500;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+            color: rgba(255, 248, 240, 0.85);
+            max-width: 600px;
+            margin: 0 auto 36px;
+            line-height: 1.6;
+            font-weight: 300;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-bounce);
+            font-family: var(--font-body);
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--brown-dark);
+            box-shadow: var(--shadow-gold);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(184, 134, 11, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 248, 240, 0.6);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 248, 240, 0.12);
+            border-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(255, 248, 240, 0.15);
+        }
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounceDown 2.5s ease-in-out infinite;
+            cursor: pointer;
+        }
+        .hero-scroll-indicator span {
+            display: block;
+            width: 36px;
+            height: 36px;
+            border: 2px solid rgba(255, 248, 240, 0.7);
+            border-radius: 50%;
+            position: relative;
+        }
+        .hero-scroll-indicator span::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 8px;
+            background: rgba(255, 248, 240, 0.8);
+            border-radius: 1px;
+            animation: scrollDot 2.5s ease-in-out infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+        @keyframes scrollDot {
+            0%,
+            100% {
+                top: 8px;
+                opacity: 0.6;
+            }
+            50% {
+                top: 16px;
+                opacity: 1;
+            }
+        }
+
+        /* ========== SECTION COMMONS ========== */
+        section {
+            padding: 90px 40px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .section-tag::before,
+        .section-tag::after {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 1.5px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin: 0 10px;
+            border-radius: 1px;
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--brown-dark);
+            letter-spacing: 0.02em;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--brown-light);
+            max-width: 550px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ========== SPECIALITIES SECTION ========== */
+        .specialities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .speciality-card {
+            background: rgba(255, 248, 240, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(201, 169, 110, 0.25);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px 28px;
+            text-align: center;
+            transition: all var(--transition-smooth);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+        .speciality-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(201, 169, 110, 0.06) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity var(--transition-smooth);
+        }
+        .speciality-card:hover::before {
+            opacity: 1;
+        }
+        .speciality-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+        .speciality-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 18px;
+            background: linear-gradient(135deg, var(--cream-dark), var(--gold-pale));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--brown-dark);
+            transition: all var(--transition-bounce);
+        }
+        .speciality-card:hover .speciality-icon {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--white);
+            transform: scale(1.08);
+            box-shadow: var(--shadow-gold);
+        }
+        .speciality-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+        .speciality-card p {
+            font-size: 0.9rem;
+            color: var(--brown-light);
+            line-height: 1.5;
+        }
+
+        /* ========== ABOUT SECTION ========== */
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow-xl);
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        .about-image:hover img {
+            transform: scale(1.04);
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--gold);
+            border-radius: var(--radius-xl);
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        .about-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 16px;
+        }
+        .about-text p {
+            color: var(--brown-light);
+            margin-bottom: 16px;
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .about-highlight {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: var(--brown);
+            font-size: 0.93rem;
+        }
+        .about-highlight i {
+            color: var(--gold-dark);
+            font-size: 1.1rem;
+        }
+
+        /* ========== MENU SECTION ========== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+        .menu-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-smooth);
+            border: 1px solid rgba(201, 169, 110, 0.15);
+        }
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+        .menu-card-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            position: relative;
+            background: var(--cream-dark); /* fallback */
+        }
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.1);
+        }
+        .menu-card-body {
+            padding: 18px 16px;
+            text-align: center;
+        }
+        .menu-card-body h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 4px;
+        }
+        .menu-card-body .menu-tag {
+            font-size: 0.78rem;
+            color: var(--gold-dark);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* ========== GALLERY SECTION ========== */
+        .gallery-masonry {
+            columns: 3;
+            column-gap: 20px;
+        }
+        .gallery-item {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-smooth);
+            background: var(--cream-dark); /* fallback */
+        }
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+        .gallery-item:hover {
+            box-shadow: var(--shadow-xl);
+        }
+        .gallery-item::after {
+            content: '+';
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 248, 240, 0.85);
+            backdrop-filter: blur(6px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--brown-dark);
+            opacity: 0;
+            transform: scale(0.7);
+            transition: all var(--transition-bounce);
+            pointer-events: none;
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .gallery-item.tall {
+            /* naturally taller via image aspect ratio */;
+        }
+
+        /* ========== LIGHTBOX ========== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(20, 10, 5, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-smooth);
+            cursor: pointer;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl);
+            cursor: default;
+            animation: lightboxIn 0.4s ease-out;
+        }
+        @keyframes lightboxIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-size: 2.2rem;
+            color: var(--white);
+            cursor: pointer;
+            z-index: 1;
+            transition: transform var(--transition-fast);
+            background: none;
+            border: none;
+        }
+        .lightbox-close:hover {
+            transform: rotate(90deg) scale(1.2);
+        }
+
+        /* ========== WHY CHOOSE US ========== */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .why-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(201, 169, 110, 0.12);
+            transition: all var(--transition-smooth);
+        }
+        .why-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--gold);
+        }
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            background: var(--cream-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--brown-dark);
+            transition: all var(--transition-bounce);
+        }
+        .why-card:hover .why-icon {
+            background: var(--brown-dark);
+            color: var(--gold-light);
+        }
+        .why-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+        .why-card p {
+            font-size: 0.88rem;
+            color: var(--brown-light);
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews-stats {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .reviews-big-rating {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            line-height: 1;
+        }
+        .reviews-stars {
+            color: var(--gold-dark);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            margin: 6px 0;
+        }
+        .reviews-count {
+            font-size: 1rem;
+            color: var(--brown-light);
+            font-weight: 500;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .review-card {
+            background: var(--white);
+            padding: 30px 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            transition: all var(--transition-smooth);
+            position: relative;
+        }
+        .review-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold);
+        }
+        .review-card .review-stars {
+            color: var(--gold-dark);
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .review-card p {
+            font-size: 0.93rem;
+            color: var(--brown);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+        .review-card .reviewer {
+            font-weight: 600;
+            color: var(--brown-dark);
+            font-size: 0.9rem;
+        }
+        .review-card .reviewer span {
+            font-weight: 400;
+            color: var(--brown-light);
+            font-size: 0.8rem;
+            display: block;
+        }
+        .review-card::before {
+            content: '\201C';
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            color: rgba(201, 169, 110, 0.2);
+            position: absolute;
+            top: 10px;
+            left: 18px;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 20px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .contact-detail i {
+            font-size: 1.2rem;
+            color: var(--gold-dark);
+            margin-top: 3px;
+            width: 22px;
+            text-align: center;
+        }
+        .contact-detail span {
+            color: var(--brown);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .contact-detail a {
+            color: var(--brown);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        .contact-detail a:hover {
+            color: var(--gold-dark);
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        .contact-map {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(201, 169, 110, 0.2);
+            height: 380px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--brown-dark);
+            color: rgba(255, 248, 240, 0.8);
+            padding: 60px 40px 30px;
+        }
+        .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer h4 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .footer p,
+        .footer a {
+            font-size: 0.9rem;
+            color: rgba(255, 248, 240, 0.7);
+            text-decoration: none;
+            line-height: 2;
+            transition: color var(--transition-fast);
+        }
+        .footer a:hover {
+            color: var(--gold-light);
+        }
+        .footer-social {
+            display: flex;
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 248, 240, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all var(--transition-bounce);
+            color: rgba(255, 248, 240, 0.8);
+        }
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--brown-dark);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            max-width: var(--max-width);
+            margin: 30px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 248, 240, 0.12);
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 248, 240, 0.5);
+        }
+
+        /* ========== WHATSAPP FLOATING BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 8000;
+            width: 58px;
+            height: 58px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            animation: whatsappPulse 3s ease-in-out infinite;
+            text-decoration: none;
+        }
+        .whatsapp-float i {
+            font-size: 1.7rem;
+            color: #fff;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.12);
+            box-shadow: 0 10px 32px rgba(37, 211, 102, 0.55);
+            animation: none;
+        }
+        @keyframes whatsappPulse {
+            0%,
+            100% {
+                box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 36px rgba(37, 211, 102, 0.7), 0 0 0 14px rgba(37, 211, 102, 0.08);
+            }
+        }
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 68px;
+            background: var(--brown-dark);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all var(--transition-fast);
+            pointer-events: none;
+            box-shadow: var(--shadow-md);
+        }
+        .whatsapp-float:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ========== MOBILE NAV OVERLAY ========== */
+        .mobile-nav-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            background: rgba(20, 10, 5, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-smooth);
+        }
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-nav-panel {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            z-index: 1060;
+            background: var(--cream);
+            padding: 90px 30px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: right var(--transition-smooth);
+            box-shadow: var(--shadow-xl);
+            overflow-y: auto;
+        }
+        .mobile-nav-panel.active {
+            right: 0;
+        }
+        .mobile-nav-panel a {
+            text-decoration: none;
+            color: var(--brown-dark);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+            transition: color var(--transition-fast);
+            display: block;
+        }
+        .mobile-nav-panel a:hover {
+            color: var(--gold-dark);
+        }
+        .mobile-nav-panel .mobile-cta {
+            background: var(--gold);
+            color: var(--brown-dark);
+            text-align: center;
+            border-radius: 30px;
+            padding: 14px 24px;
+            font-weight: 600;
+            border-bottom: none;
+            margin-top: 10px;
+        }
+        .mobile-nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--brown-dark);
+            cursor: pointer;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .specialities-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-masonry {
+                columns: 2;
+            }
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+            .about-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .navbar {
+                padding: 0 20px;
+                height: 65px;
+            }
+            section {
+                padding: 60px 20px;
+            }
+            .hero {
+                background-attachment: scroll;
+                min-height: 550px;
+            }
+            .hero h1 {
+                font-size: clamp(1.8rem, 7vw, 2.8rem);
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+            .specialities-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+            .gallery-masonry {
+                columns: 2;
+                column-gap: 12px;
+            }
+            .gallery-item {
+                margin-bottom: 12px;
+            }
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+            .section-header {
+                margin-bottom: 36px;
+            }
+            .reviews-big-rating {
+                font-size: 3rem;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 16px;
+            }
+            .whatsapp-float i {
+                font-size: 1.4rem;
+            }
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .specialities-grid {
+                grid-template-columns: 1fr;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-masonry {
+                columns: 1;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                min-height: 480px;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+            section {
+                padding: 44px 16px;
+            }
+            .contact-map {
+                height: 260px;
+            }
+            .navbar {
+                padding: 0 14px;
+                height: 58px;
+            }
+            .whatsapp-float {
+                width: 44px;
+                height: 44px;
+                bottom: 14px;
+                right: 10px;
+            }
+            .whatsapp-float i {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-cup">☕</div>
+            <div class="loading-logo">Bombay <span>Irani</span> Cafe</div>
+            <div class="loading-line"></div>
+        </div>
+    </div>
+
+    <!-- MOBILE NAV OVERLAY -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+
+    <!-- MOBILE NAV PANEL -->
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+        <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="mobile-cta">Reserve Table</a>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="nav-logo">Bombay <span>Irani</span> Cafe</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" class="nav-cta">Reserve Table</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Est. in Thane ✦</div>
+            <h1>Authentic Irani Flavours,<br><em>Timeless Memories</em></h1>
+            <p class="hero-subtitle">Experience traditional Irani chai, handcrafted delicacies, and unforgettable dining in the heart of Thane.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu <i class="fas fa-arrow-right"></i></a>
+                <a href="#contact" class="btn btn-outline">Reserve Table <i class="far fa-calendar-alt"></i></a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" onclick="document.getElementById('specialities').scrollIntoView({behavior:'smooth'})">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- SPECIALITIES SECTION -->
+    <section id="specialities">
+        <div class="section-header reveal">
+            <div class="section-tag">Our Specialities</div>
+            <h2 class="section-title">What Makes Us Famous</h2>
+            <p class="section-subtitle">Handpicked delicacies crafted with love and tradition, served fresh every day.</p>
+        </div>
+        <div class="specialities-grid">
+            <div class="speciality-card reveal" style="transition-delay: 0.05s;">
+                <div class="speciality-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3>Irani Chai</h3>
+                <p>Rich, creamy, and aromatic — our signature Irani chai is brewed to perfection with a secret spice blend.</p>
+            </div>
+            <div class="speciality-card reveal" style="transition-delay: 0.1s;">
+                <div class="speciality-icon"><i class="fas fa-bread-slice"></i></div>
+                <h3>Bun Maska</h3>
+                <p>Soft, buttery bun toasted golden and slathered with generous maska. The perfect chai companion.</p>
+            </div>
+            <div class="speciality-card reveal" style="transition-delay: 0.15s;">
+                <div class="speciality-icon"><i class="fas fa-utensils"></i></div>
+                <h3>Keema Pav</h3>
+                <p>Spiced minced meat cooked slow with traditional Irani masalas, served with warm buttered pav.</p>
+            </div>
+            <div class="speciality-card reveal" style="transition-delay: 0.2s;">
+                <div class="speciality-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <h3>Signature Biryani</h3>
+                <p>Fragrant basmati rice layered with tender meat, saffron, and caramelised onions — dum-cooked to perfection.</p>
+            </div>
+            <div class="speciality-card reveal" style="transition-delay: 0.25s;">
+                <div class="speciality-icon"><i class="fas fa-cake"></i></div>
+                <h3>Fresh Bakery Items</h3>
+                <p>Daily baked goods from our in-house bakery — from khari biscuits to rich plum cakes and pastries.</p>
+            </div>
+            <div class="speciality-card reveal" style="transition-delay: 0.3s;">
+                <div class="speciality-icon"><i class="fas fa-cloud-moon"></i></div>
+                <h3>Rooftop Dining</h3>
+                <p>Enjoy your meal under the open sky with ambient lighting and a relaxed, family-friendly rooftop setting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="about-wrapper">
+            <div class="about-image reveal-left">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edf8c6a0e?auto=format&fit=crop&w=1200&q=80" 
+                     alt="Bombay Irani Cafe interior" 
+                     loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3EImage Coming Soon%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="about-text reveal-right">
+                <div class="section-tag" style="text-align:left;">Our Story</div>
+                <h3>A Legacy of Authentic Irani Hospitality</h3>
+                <p>Nestled in the bustling neighbourhood of Manpada, Thane, Bombay Irani Cafe carries forward a cherished culinary tradition that spans generations. Our roots are steeped in the rich heritage of Irani cafés — iconic institutions known for their warmth, simplicity, and unforgettable flavours.</p>
+                <p>Every cup of chai we serve, every bun we butter, and every biryani we prepare is a tribute to timeless recipes passed down through our family. We believe in quality ingredients, slow cooking, and the kind of hospitality that makes strangers feel like regulars.</p>
+                <div class="about-highlights">
+                    <div class="about-highlight"><i class="fas fa-check-circle"></i> Authentic Irani Recipes</div>
+                    <div class="about-highlight"><i class="fas fa-check-circle"></i> Rooftop Seating</div>
+                    <div class="about-highlight"><i class="fas fa-check-circle"></i> Family-Friendly Atmosphere</div>
+                    <div class="about-highlight"><i class="fas fa-check-circle"></i> Quality Ingredients</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+        <div class="section-header reveal">
+            <div class="section-tag">Our Menu</div>
+            <h2 class="section-title">Handcrafted Delicacies</h2>
+            <p class="section-subtitle">A curated selection of our most beloved dishes, made fresh with authentic ingredients.</p>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card reveal-scale" style="transition-delay:0.05s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1509048194180-4bf7f9e8b7f1?auto=format&fit=crop&w=600&q=80" 
+                         alt="Irani Chai" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E☕%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Irani Chai</h4><span class="menu-tag">Signature Beverage</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.1s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1559925371-6bdcf3e8c7e3?auto=format&fit=crop&w=600&q=80" 
+                         alt="Bun Maska" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🍞%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Bun Maska</h4><span class="menu-tag">Classic Pairing</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.15s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80" 
+                         alt="Keema Pav" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🥘%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Keema Pav</h4><span class="menu-tag">Crowd Favourite</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.2s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1630851840633-f9699457d2b6?auto=format&fit=crop&w=600&q=80" 
+                         alt="Chicken Biryani" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🍗%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Chicken Biryani</h4><span class="menu-tag">Dum-Cooked</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.25s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4e73d?auto=format&fit=crop&w=600&q=80" 
+                         alt="Mutton Biryani" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🥩%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Mutton Biryani</h4><span class="menu-tag">Weekend Special</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.3s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80" 
+                         alt="Falooda" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🍧%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Falooda</h4><span class="menu-tag">Refreshing Dessert</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.35s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" 
+                         alt="Fresh Shakes" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🥤%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Fresh Shakes</h4><span class="menu-tag">Seasonal Fruits</span></div>
+            </div>
+            <div class="menu-card reveal-scale" style="transition-delay:0.4s;">
+                <div class="menu-card-image">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" 
+                         alt="Desserts" loading="lazy"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2218%22 font-family=%22sans-serif%22%3E🍰%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+                </div>
+                <div class="menu-card-body"><h4>Desserts</h4><span class="menu-tag">Sweet Indulgence</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery">
+        <div class="section-header reveal">
+            <div class="section-tag">Gallery</div>
+            <h2 class="section-title">Moments Captured</h2>
+            <p class="section-subtitle">A glimpse into the warm ambience, delicious food, and happy faces at our cafe.</p>
+        </div>
+        <div class="gallery-masonry">
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1501339847305-8e6f7e3e9e2e?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1501339847305-8e6f7e3e9e2e?auto=format&fit=crop&w=600&q=80" 
+                     alt="Cafe table setup" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" 
+                     alt="Food spread" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" 
+                     alt="Restaurant ambiance" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" 
+                     alt="Cafe seating" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=600&q=80" 
+                     alt="Dining area" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+            <div class="gallery-item reveal-scale" data-src="https://images.unsplash.com/photo-1517248135467-4c7edf8c6a0e?auto=format&fit=crop&w=1200&q=80">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edf8c6a0e?auto=format&fit=crop&w=600&q=80" 
+                     alt="Restaurant interior" loading="lazy"
+                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22450%22%3E%3Crect fill=%22%23F5E6D3%22 width=%22600%22 height=%22450%22/%3E%3Ctext x=%22300%22 y=%22225%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%235D4037%22 font-size=%2220%22 font-family=%22sans-serif%22%3E📸%3C/text%3E%3C/svg%3E'; this.onerror=null;">
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close lightbox">&times;</button>
+        <img src="" alt="Gallery image" id="lightboxImg">
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us">
+        <div class="section-header reveal">
+            <div class="section-tag">Why Choose Us</div>
+            <h2 class="section-title">The Bombay Irani Difference</h2>
+            <p class="section-subtitle">We don't just serve food — we create experiences that keep you coming back.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal" style="transition-delay:0.05s;">
+                <div class="why-icon"><i class="fas fa-star"></i></div>
+                <h4>Authentic Taste</h4>
+                <p>Recipes passed down through generations, preserving the true essence of Irani cuisine.</p>
+            </div>
+            <div class="why-card reveal" style="transition-delay:0.1s;">
+                <div class="why-icon"><i class="fas fa-cloud-sun"></i></div>
+                <h4>Rooftop Seating</h4>
+                <p>Dine under the open sky with a relaxed ambience and fresh air — perfect for any occasion.</p>
+            </div>
+            <div class="why-card reveal" style="transition-delay:0.15s;">
+                <div class="why-icon"><i class="fas fa-seedling"></i></div>
+                <h4>Vegetarian Options</h4>
+                <p>A wide range of delicious vegetarian dishes crafted with the same care and flavour.</p>
+            </div>
+            <div class="why-card reveal" style="transition-delay:0.2s;">
+                <div class="why-icon"><i class="fas fa-users"></i></div>
+                <h4>Family Friendly</h4>
+                <p>A welcoming environment where families, friends, and solo diners all feel right at home.</p>
+            </div>
+            <div class="why-card reveal" style="transition-delay:0.25s;">
+                <div class="why-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h4>Fast Service</h4>
+                <p>Quick, attentive service without compromising on quality — because we value your time.</p>
+            </div>
+            <div class="why-card reveal" style="transition-delay:0.3s;">
+                <div class="why-icon"><i class="fas fa-feather-alt"></i></div>
+                <h4>Premium Ambience</h4>
+                <p>Thoughtfully designed interiors with warm lighting, elegant decor, and a soothing atmosphere.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews">
+        <div class="section-header reveal">
+            <div class="section-tag">Customer Love</div>
+            <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+        <div class="reviews-stats reveal">
+            <div class="reviews-big-rating">4.1<span style="font-size:2rem;">★</span></div>
+            <div class="reviews-stars">★★★★★</div>
+            <div class="reviews-count">2600+ Happy Customers &nbsp;|&nbsp; Rated on Google</div>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card reveal" style="transition-delay:0.05s;">
+                <div class="review-stars">★★★★★</div>
+                <p>"The Irani chai here is absolutely divine — easily the best in Thane. The bun maska is buttery perfection. My go-to spot every weekend!"</p>
+                <div class="reviewer">Rahul M.<span>Google Review</span></div>
+            </div>
+            <div class="review-card reveal" style="transition-delay:0.15s;">
+                <div class="review-stars">★★★★★</div>
+                <p>"Rooftop dining at its finest. The keema pav is to die for, and the biryani reminds me of old Bombay. Warm service and great vibes."</p>
+                <div class="reviewer">Priya S.<span>Google Review</span></div>
+            </div>
+            <div class="review-card reveal" style="transition-delay:0.25s;">
+                <div class="review-stars">★★★★☆</div>
+                <p>"Love the authentic Irani cafe feel. The falooda is refreshing, and the bakery items are always fresh. Perfect for family dinners."</p>
+                <div class="reviewer">Ankit D.<span>Google Review</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <div class="section-tag">Get In Touch</div>
+            <h2 class="section-title">Visit Us Today</h2>
+            <p class="section-subtitle">We'd love to welcome you. Find us in the heart of Thane or give us a call.</p>
+        </div>
+        <div class="contact-wrapper">
+            <div class="contact-info reveal-left">
+                <h3>Bombay Irani Cafe</h3>
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Gladys Alwares Road, Near D-Mart,<br>Hill Garden, Manpada,<br>Thane West, Maharashtra 400610</span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-phone"></i>
+                    <span><a href="tel:+919137996699">+91 91379 96699</a></span>
+                </div>
+                <div class="contact-detail">
+                    <i class="fas fa-clock"></i>
+                    <span>Open Daily: 7:00 AM – 11:00 PM</span>
+                </div>
+                <div class="contact-buttons">
+                    <a href="tel:+919137996699" class="btn btn-primary"><i class="fas fa-phone"></i> Call Now</a>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Bombay+Irani+Cafe+Thane+Manpada+Maharashtra+400610" target="_blank" rel="noopener" class="btn btn-outline" style="color:var(--brown-dark);border-color:var(--gold);">
+                        <i class="fas fa-directions"></i> Get Directions
+                    </a>
+                </div>
+            </div>
+            <div class="contact-map reveal-right">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.4706754488716!2d72.970000!3d19.218000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDEzJzA0LjgiTiA3MsKwNTgnMTIuMCJF!5e0!3m2!1sen!2sin!4v1700000000000"
+                title="Bombay Irani Cafe Location" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <h4>Bombay Irani Cafe</h4>
+                <p>Authentic Irani flavours in the heart of Thane. Serving happiness, one cup of chai at a time.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Google"><i class="fab fa-google"></i></a>
+                    <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a><br>
+                <a href="#menu">Menu</a><br>
+                <a href="#about">About</a><br>
+                <a href="#gallery">Gallery</a><br>
+                <a href="#contact">Contact</a>
+            </div>
+            <div>
+                <h4>Business Hours</h4>
+                <p>Monday – Sunday<br>7:00 AM – 11:00 PM</p>
+                <p style="margin-top:8px;">Breakfast: 7 AM – 11 AM<br>Lunch: 12 PM – 4 PM<br>Dinner: 7 PM – 11 PM</p>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>Gladys Alwares Road,<br>Near D-Mart, Hill Garden,<br>Manpada, Thane West<br>Maharashtra 400610</p>
+                <p style="margin-top:8px;"><a href="tel:+919137996699">+91 91379 96699</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="currentYear">2026</span> Bombay Irani Cafe. All rights reserved. | Designed with ❤️ in Thane
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/919137996699?text=Hello%20Bombay%20Irani%20Cafe!%20I'd%20like%20to%20know%20more%20about%20your%20menu%20and%20reservations."
+    target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <span class="whatsapp-tooltip">Chat with Us</span>
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    (function() {
+        // ========== LOADING SCREEN ==========
+        const loadingScreen = document.getElementById('loadingScreen');
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    if (loadingScreen.parentNode) loadingScreen.parentNode.removeChild(loadingScreen);
+                }, 700);
+            }, 1800);
+        });
+        setTimeout(() => {
+            if (!loadingScreen.classList.contains('hidden')) {
+                loadingScreen.classList.add('hidden');
+                setTimeout(() => {
+                    if (loadingScreen.parentNode) loadingScreen.parentNode.removeChild(loadingScreen);
+                }, 700);
+            }
+        }, 4000);
+
+        // ========== NAVBAR SCROLL ==========
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        const mobileNavPanel = document.getElementById('mobileNavPanel');
+        const mobileNavClose = document.getElementById('mobileNavClose');
+
+        function updateNavbar() {
+            if (window.scrollY > 60) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+        updateNavbar();
+
+        // ========== MOBILE NAV ==========
+        function openMobileNav() {
+            hamburger.classList.add('active');
+            mobileNavOverlay.classList.add('active');
+            mobileNavPanel.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMobileNav() {
+            hamburger.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            mobileNavPanel.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.contains('active') ? closeMobileNav() : openMobileNav();
+        });
+        mobileNavOverlay.addEventListener('click', closeMobileNav);
+        mobileNavClose.addEventListener('click', closeMobileNav);
+        mobileNavPanel.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => setTimeout(closeMobileNav, 200));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileNavPanel.classList.contains('active')) closeMobileNav();
+        });
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ========== SCROLL REVEAL ==========
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -60px 0px', threshold: 0.12 });
+        revealElements.forEach(el => observer.observe(el));
+
+        // ========== LIGHTBOX ==========
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                if (src) {
+                    lightboxImg.src = src;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            setTimeout(() => { lightboxImg.src = ''; }, 400);
+        }
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox(); });
+
+        // ========== YEAR ==========
+        const yearSpan = document.getElementById('currentYear');
+        if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+        console.log('%c☕ Bombay Irani Cafe %c— Website Ready %c✦',
+            'font-size:1.3rem;font-family:serif;color:#3E2723;',
+            'font-size:0.9rem;color:#5D4037;',
+            'color:#C9A96E;font-size:1rem;');
+    })();
+</script>
+</body>
+  </html>
